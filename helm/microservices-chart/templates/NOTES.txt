@@ -1,0 +1,11 @@
+1. Check deployed pods and services:
+   kubectl get pods,svc,ingress,hpa -n {{ .Release.Namespace }}
+
+2. Access the API Gateway:
+{{- if .Values.ingress.enabled }}
+   Add "$(minikube ip) {{ .Values.ingress.host }}" to /etc/hosts (or use port-forward):
+   curl http://{{ .Values.ingress.host }}/api/info
+{{- end }}
+   Or via port-forwarding:
+   kubectl port-forward svc/{{ include "microservices-chart.fullname" . }}-api-gateway 8080:{{ .Values.apiGateway.service.port }} -n {{ .Release.Namespace }}
+   curl http://localhost:8080/api/info

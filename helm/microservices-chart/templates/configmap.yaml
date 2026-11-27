@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "microservices-chart.fullname" . }}-config
+  labels:
+    {{- include "microservices-chart.labels" . | nindent 4 }}
+data:
+  NODE_ENV: {{ .Values.config.nodeEnv | quote }}
+  APP_VERSION: {{ .Values.config.appVersion | quote }}
+  LOG_LEVEL: {{ .Values.config.logLevel | quote }}
+  TASK_SERVICE_URL: {{ printf "http://%s-task-service:%d" (include "microservices-chart.fullname" .) (int .Values.taskService.service.port) | quote }}
+  REDIS_HOST: {{ printf "%s-redis" (include "microservices-chart.fullname" .) | quote }}
+  REDIS_PORT: {{ .Values.redis.service.port | quote }}

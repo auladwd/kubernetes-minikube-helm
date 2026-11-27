@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "microservices-chart.fullname" . }}-task-service
+  labels:
+    {{- include "microservices-chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: task-service
+spec:
+  type: {{ .Values.taskService.service.type }}
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: task-service
+  ports:
+    - name: http
+      port: {{ .Values.taskService.service.port }}
+      targetPort: {{ .Values.taskService.service.targetPort }}

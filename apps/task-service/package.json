@@ -1,0 +1,13 @@
+{
+  "name": "task-service",
+  "version": "1.0.0",
+  "description": "Internal Task microservice backed by Redis for Kubernetes & Helm project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "ioredis": "^5.4.1"
+  }
+}

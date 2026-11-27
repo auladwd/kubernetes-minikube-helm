@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules/
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Helm packaged archives
+*.tgz
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

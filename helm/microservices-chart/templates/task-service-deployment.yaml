@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "microservices-chart.fullname" . }}-task-service
+  labels:
+    {{- include "microservices-chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: task-service
+spec:
+  replicas: {{ .Values.taskService.replicaCount }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: task-service
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: task-service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+      containers:
+        - name: task-service
+          image: "{{ .Values.taskService.image.repository }}:{{ .Values.taskService.image.tag }}"
+          imagePullPolicy: {{ .Values.taskService.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.taskService.service.targetPort }}
+              name: http
+          env:
+            - name: PORT
+              value: {{ .Values.taskService.service.targetPort | quote }}
+          envFrom:
+            - configMapRef:
+                name: {{ include "microservices-chart.fullname" . }}-config
+            - secretRef:
+                name: {{ include "microservices-chart.fullname" . }}-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            {{- toYaml .Values.taskService.resources | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5

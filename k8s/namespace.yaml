@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: devops-microservices
+  labels:
+    app.kubernetes.io/part-of: devops-portfolio
+    environment: local

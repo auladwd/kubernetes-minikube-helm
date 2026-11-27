@@ -1,0 +1,30 @@
+# Example production override values:
+# helm upgrade --install microservices ./helm/microservices-chart -n devops-prod --create-namespace -f ./helm/microservices-chart/values-prod.yaml
+
+config:
+  nodeEnv: "production"
+  appVersion: "1.0.0"
+  logLevel: "warn"
+
+apiGateway:
+  replicaCount: 3
+  resources:
+    requests:
+      cpu: 200m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+taskService:
+  replicaCount: 3
+
+ingress:
+  enabled: true
+  host: api.devops.local
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 60
